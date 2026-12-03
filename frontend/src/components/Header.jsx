@@ -4,6 +4,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import { useBooking } from '../hooks/useBooking';
+import { RESORT_CONFIG } from '../config/resortConfig';
+import { buildWhatsAppUrl } from '../utils/whatsapp';
+import { InstagramIcon, WhatsAppIcon } from './SocialIcons';
 
 const NAV_ITEMS = [
   { label: 'Home', sectionId: 'home', path: '/' },
@@ -86,15 +89,19 @@ export default function Header() {
     }, 120);
   };
 
+  const whatsappUrl = buildWhatsAppUrl(
+    'Hello Rainforest Resort, I would like to enquire about booking a stay at Sakleshpur.'
+  );
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
         scrolled
-          ? 'bg-[#08080B]/85 backdrop-blur-xl border-b border-[#D9B77C]/25 shadow-[0_8px_32px_rgba(8,8,11,0.7)] py-3'
-          : 'bg-gradient-to-b from-[#08080B]/80 via-[#08080B]/35 to-transparent py-4 lg:py-5'
+          ? 'bg-[#08080B]/85 backdrop-blur-xl border-b border-[#D9B77C]/25 shadow-[0_8px_32px_rgba(8,8,11,0.7)] py-2.5 sm:py-3'
+          : 'bg-gradient-to-b from-[#08080B]/80 via-[#08080B]/35 to-transparent py-3 sm:py-4 lg:py-5'
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 lg:px-8">
         {/* Left: Brand Logo */}
         <div className="shrink-0">
           <BrandLogo
@@ -109,7 +116,7 @@ export default function Header() {
         {/* Center: Desktop Navigation */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-6 xl:gap-7"
+          className="hidden lg:flex items-center gap-4 xl:gap-6"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.sectionId;
@@ -118,7 +125,7 @@ export default function Header() {
                 key={item.label}
                 type="button"
                 onClick={() => handleNavClick(item)}
-                className={`relative text-[13px] font-sans uppercase tracking-[0.14em] transition-colors duration-300 cursor-pointer whitespace-nowrap py-1 ${
+                className={`relative text-[12px] xl:text-[13px] font-sans uppercase tracking-[0.12em] xl:tracking-[0.14em] transition-colors duration-300 cursor-pointer whitespace-nowrap py-1 ${
                   isActive
                     ? 'text-[#E9D5AC] font-semibold'
                     : 'text-[#F8F4EF]/85 hover:text-[#D9B77C]'
@@ -136,15 +143,37 @@ export default function Header() {
           })}
         </nav>
 
-        {/* Right: Book Now CTA + Mobile Hamburger */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Right: Instagram + WhatsApp + Book Now CTA + Mobile Hamburger */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <a
+            href={RESORT_CONFIG.socials.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Follow Rainforest Resort on Instagram"
+            title="Instagram"
+            className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-[#D9B77C]/45 bg-[#10190F]/80 text-[#E9D5AC] hover:border-[#E9D5AC] hover:bg-[#25152D] transition-all"
+          >
+            <InstagramIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+          </a>
+
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat on WhatsApp"
+            title="WhatsApp"
+            className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-[#D9B77C]/45 bg-[#10190F]/80 text-[#E9D5AC] hover:border-[#E9D5AC] hover:bg-[#25152D] transition-all"
+          >
+            <WhatsAppIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+          </a>
+
           <button
             type="button"
             onClick={() => openBookingModal()}
-            className="btn-luxury-gold hidden sm:inline-flex items-center gap-2 rounded-md px-4 lg:px-5 py-2.5 text-xs lg:text-sm font-semibold tracking-wider uppercase cursor-pointer"
+            className="btn-luxury-gold inline-flex items-center gap-1.5 sm:gap-2 rounded-md px-2.5 py-1.5 sm:px-4 lg:px-5 sm:py-2.5 text-[10px] sm:text-xs lg:text-sm font-semibold tracking-wider uppercase cursor-pointer whitespace-nowrap"
           >
             <span>Book Now</span>
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="hidden sm:inline h-4 w-4" />
           </button>
 
           <button
@@ -152,9 +181,9 @@ export default function Header() {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
-            className="lg:hidden flex h-10 w-10 items-center justify-center rounded-md border border-[#D9B77C]/40 bg-[#10190F]/75 text-[#E9D5AC] hover:border-[#E9D5AC] transition-colors cursor-pointer"
+            className="lg:hidden flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-md border border-[#D9B77C]/40 bg-[#10190F]/75 text-[#E9D5AC] hover:border-[#E9D5AC] transition-colors cursor-pointer"
           >
-            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileMenuOpen ? <X className="h-4 w-4 sm:h-5 sm:w-5" /> : <Menu className="h-4 w-4 sm:h-5 sm:w-5" />}
           </button>
         </div>
       </div>

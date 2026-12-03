@@ -15,7 +15,7 @@ export default function ActivitiesPage() {
 
   usePageMeta(
     'Activities & Experiences | Rainforest Resort Sakleshpur',
-    'Discover trekking, guided nature walks, evening bonfires, bird watching, and open-air spa wellness at Rainforest Resort Sakleshpur.'
+    'Discover mountain trekking, guided nature walks, evening bonfires, bird watching, and a refreshing swimming pool at Rainforest Resort Sakleshpur.'
   );
 
   return (

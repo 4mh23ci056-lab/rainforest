@@ -154,19 +154,19 @@ export const ACTIVITIES_DATA = [
     ],
   },
   {
-    id: 'spa-wellness',
-    title: 'Spa & Wellness',
-    image: RESORT_ASSETS.activities.spa,
-    duration: 'Restorative Ritual',
-    difficulty: 'Tranquil Escape',
+    id: 'swimming-pool',
+    title: 'Swimming Pool',
+    image: RESORT_ASSETS.activities.swimmingPool,
+    duration: 'Daytime & Dusk',
+    difficulty: 'All Guests',
     shortDescription:
-      'Relax and reconnect with nature.',
+      'Unwind with a refreshing dip surrounded by lush greenery.',
     details:
-      'Restore balance to body and mind in a serene wellness sanctuary framed by lush tropical greenery. Let the gentle sounds of the rainforest deepen your sense of calm and renewal.',
+      'Take a refreshing swim in crystal-clear waters framed by tropical trees and tranquil forest air. Whether for an energizing morning plunge or a relaxed afternoon lounge by the water, the poolside offers peaceful serenity.',
     highlights: [
-      'Lush tropical greenery setting',
-      'Serene, nature-framed sanctuary',
-      'Deep relaxation & natural calm',
+      'Crystal-clear outdoor pool surrounded by lush greenery',
+      'Relaxing poolside ambiance amidst nature',
+      'Refreshing retreat after forest trails',
     ],
   },
 ];
@@ -230,10 +230,10 @@ export const GALLERY_ITEMS = [
   },
   {
     id: 'gal-10',
-    title: 'Open-Air Forest Spa',
+    title: 'Resort Swimming Pool',
     category: 'Activities',
-    image: RESORT_ASSETS.gallery.spa,
-    alt: 'Tranquil spa candles and wellness sanctuary',
+    image: RESORT_ASSETS.gallery.swimmingPool,
+    alt: 'Outdoor swimming pool surrounded by tropical greenery at the resort',
   },
 ];
 

@@ -27,7 +27,7 @@ export const RESORT_ASSETS = {
     natureWalk: '/images/activity-nature-walk.jpg',
     bonfire: '/images/activity-bonfire.jpg',
     birdWatching: '/images/activity-birdwatching.jpg',
-    spa: '/images/activity-spa.jpg',
+    swimmingPool: '/images/activity-swimming-pool.jpg',
   },
   gallery: {
     exterior: '/images/hero-sunset.jpg',
@@ -38,7 +38,7 @@ export const RESORT_ASSETS = {
     cottage: '/images/room-cottage.jpg',
     nature: '/images/activity-nature-walk.jpg',
     bonfire: '/images/activity-bonfire.jpg',
-    spa: '/images/activity-spa.jpg',
+    swimmingPool: '/images/activity-swimming-pool.jpg',
   },
   testimonials: {
     guest1: '/images/guest-1.jpg',
