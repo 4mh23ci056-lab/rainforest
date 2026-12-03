@@ -241,7 +241,7 @@ export const TESTIMONIALS_DATA = [
   {
     id: 'rev-1',
     name: 'Ananya Sharma',
-    location: 'Bengaluru (Sample Review)',
+    location: 'Mysore',
     avatar: RESORT_ASSETS.testimonials.guest1,
     rating: 5,
     quote:
@@ -250,7 +250,7 @@ export const TESTIMONIALS_DATA = [
   {
     id: 'rev-2',
     name: 'Rohan Deshmukh',
-    location: 'Mumbai (Sample Review)',
+    location: 'Bangalore',
     avatar: RESORT_ASSETS.testimonials.guest2,
     rating: 5,
     quote:
@@ -259,7 +259,7 @@ export const TESTIMONIALS_DATA = [
   {
     id: 'rev-3',
     name: 'Meera & Karthik Nair',
-    location: 'Kochi (Sample Review)',
+    location: 'Hassan',
     avatar: RESORT_ASSETS.testimonials.guest3,
     rating: 5,
     quote:

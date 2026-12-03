@@ -21,7 +21,6 @@ import { RESORT_ASSETS } from '../config/assets';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 import { GoldenFlourish } from '../components/DecorativeLeaves';
 import DestinationDetailModal from '../components/DestinationDetailModal';
-import NearbyDestinationsMap from '../components/NearbyDestinationsMap';
 
 const INITIAL_VISIBLE_COUNT = 4;
 
@@ -109,14 +108,6 @@ function DestinationCard({
           </h3>
         </div>
 
-        <p
-          className={`text-[#F8F4EF]/80 leading-relaxed line-clamp-2 ${
-            isFeatured ? 'text-sm sm:text-base max-w-2xl' : 'text-xs sm:text-sm'
-          }`}
-        >
-          {destination.description}
-        </p>
-
         <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[#D9B77C]/20">
           <button
             type="button"
@@ -149,7 +140,6 @@ export default function NearbyDestinationsSection() {
   const [sortBy, setSortBy] = useState('nearest');
   const [showAll, setShowAll] = useState(false);
   const [selectedDestination, setSelectedDestination] = useState(null);
-  const [mapActiveDestination, setMapActiveDestination] = useState(DESTINATIONS_DATA[0]);
 
   const sectionRef = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -176,10 +166,6 @@ export default function NearbyDestinationsSection() {
         if (json.origin) {
           setOrigin((prev) => ({ ...prev, ...json.origin }));
         }
-        setMapActiveDestination((current) => {
-          const match = json.data.find((d) => d.slug === current?.slug);
-          return match || json.data[0];
-        });
       } catch {
         // Gracefully use local editable Sakleshpur estimates when backend is unavailable
       }
@@ -379,14 +365,6 @@ export default function NearbyDestinationsSection() {
           </div>
         )}
 
-        {/* Interactive Map Experience */}
-        <NearbyDestinationsMap
-          destinations={filteredAndSorted}
-          origin={origin}
-          activeDestination={mapActiveDestination}
-          onSelectDestination={setMapActiveDestination}
-          onOpenDetail={setSelectedDestination}
-        />
       </div>
 
       {/* Destination Detail Modal */}
