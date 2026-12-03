@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #10190F;
+  --color-obsidian: #08080B;
+  --color-plum: #25152D;
+  --color-sunset: #65406F;
+  --color-gold: #D9B77C;
+  --color-champagne: #E9D5AC;
+  --color-ivory: #F8F4EF;
+
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+  --font-sans: "Lato", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #08080B;
+    color: #F8F4EF;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #08080B;
+    color: #F8F4EF;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Luxury glassmorphism & golden accent utilities */
+.glass-dark {
+  background: linear-gradient(135deg, rgba(16, 25, 15, 0.78), rgba(37, 21, 45, 0.72));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(217, 183, 124, 0.28);
+}
+
+.glass-plum {
+  background: linear-gradient(145deg, rgba(37, 21, 45, 0.68), rgba(8, 8, 11, 0.85));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(217, 183, 124, 0.25);
+}
+
+.gold-border-glow {
+  border: 1px solid rgba(217, 183, 124, 0.45);
+  box-shadow: 0 0 28px rgba(217, 183, 124, 0.08), inset 0 0 18px rgba(217, 183, 124, 0.04);
+}
+
+.gold-border-glow:hover {
+  border-color: rgba(233, 213, 172, 0.8);
+  box-shadow: 0 0 36px rgba(217, 183, 124, 0.18), 0 12px 32px rgba(8, 8, 11, 0.75);
+}
+
+.btn-luxury-gold {
+  background: linear-gradient(135deg, #65406F 0%, #25152D 45%, #D9B77C 140%);
+  border: 1px solid rgba(233, 213, 172, 0.65);
+  color: #F8F4EF;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-luxury-gold:hover {
+  background: linear-gradient(135deg, #D9B77C 0%, #E9D5AC 50%, #D9B77C 100%);
+  color: #08080B;
+  border-color: #E9D5AC;
+  box-shadow: 0 0 26px rgba(217, 183, 124, 0.35);
+}
+
+.btn-outline-gold {
+  background: rgba(8, 8, 11, 0.45);
+  border: 1px solid rgba(217, 183, 124, 0.65);
+  color: #E9D5AC;
+  backdrop-filter: blur(8px);
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-outline-gold:hover {
+  background: rgba(217, 183, 124, 0.16);
+  border-color: #E9D5AC;
+  color: #F8F4EF;
+  box-shadow: 0 0 20px rgba(217, 183, 124, 0.22);
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #E9D5AC 0%, #D9B77C 55%, #B89152 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hide scrollbars on horizontal mobile strips while keeping scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #08080B;
+}
+::-webkit-scrollbar-thumb {
+  background: #25152D;
+  border-radius: 4px;
+  border: 1px solid rgba(217, 183, 124, 0.35);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #65406F;
+}
+
+/* Leaflet dark rainforest theme overrides */
+.leaflet-container {
+  background: #08080B;
+  font-family: var(--font-sans);
+}
+.rf-leaflet-tooltip {
+  background: rgba(8, 8, 11, 0.92);
+  border: 1px solid rgba(217, 183, 124, 0.65);
+  color: #E9D5AC;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  box-shadow: 0 6px 20px rgba(8, 8, 11, 0.75);
+}
+.rf-leaflet-tooltip::before {
+  border-top-color: rgba(217, 183, 124, 0.65) !important;
+}
+.leaflet-control-zoom a {
+  background-color: rgba(16, 25, 15, 0.9) !important;
+  color: #E9D5AC !important;
+  border-color: rgba(217, 183, 124, 0.35) !important;
+}
+.leaflet-control-zoom a:hover {
+  background-color: #25152D !important;
+}
+.leaflet-control-attribution {
+  background: rgba(8, 8, 11, 0.65) !important;
+  color: rgba(248, 244, 239, 0.55) !important;
+  font-size: 10px !important;
+}
+.leaflet-control-attribution a {
+  color: rgba(217, 183, 124, 0.8) !important;
+}
