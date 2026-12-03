@@ -2,6 +2,9 @@
 // All images are served from /images/ in public/ for fast loading and easy replacement.
 
 export const RESORT_ASSETS = {
+  brand: {
+    logo: '/images/logo.png',
+  },
   hero: {
     slide1: '/images/hero-sunset.jpg',
     slide2: '/images/hero-misty.jpg',
