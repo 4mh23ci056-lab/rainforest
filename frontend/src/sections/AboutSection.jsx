@@ -102,19 +102,26 @@ export default function AboutSection() {
             className="lg:col-span-6 text-center lg:text-left"
           >
             <span className="inline-block text-xs font-semibold uppercase tracking-[0.28em] text-[#D9B77C]">
-              ABOUT OUR RESORT
+              SAKLESHPUR RAINFOREST RESORT
             </span>
 
             <h2 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#F8F4EF] leading-tight">
-              A Hidden Paradise in <span className="text-gold-gradient">Sakleshpur</span>
+              Best Nature Stay, Adventure &amp;{' '}
+              <span className="text-gold-gradient">Weekend Getaway</span>
             </h2>
 
             <div className="my-5 mx-auto lg:mx-0 h-[1px] w-24 bg-gradient-to-r from-[#D9B77C] to-transparent" />
 
-            <p className="text-sm sm:text-base text-[#F8F4EF]/80 leading-relaxed max-w-xl mx-auto lg:mx-0">
-              Nestled in the serene hills of Sakleshpur, Rainforest Resort offers a perfect blend
-              of luxury and nature. Whether you seek relaxation, adventure or quality time with
-              your loved ones, our resort is your ideal getaway.
+            <p className="text-sm sm:text-base text-[#F8F4EF]/85 leading-relaxed max-w-xl mx-auto lg:mx-0">
+              If you are searching for the best resorts in Sakleshpur, a peaceful nature resort, or
+              an adventure resort with comfortable accommodation and exciting activities, Sakleshpur
+              Rainforest Resort is an ideal destination for your next holiday.
+            </p>
+
+            <p className="mt-3 text-sm sm:text-base text-[#F8F4EF]/75 leading-relaxed max-w-xl mx-auto lg:mx-0">
+              Whether you are planning a family vacation, couples getaway, friends&apos; trip, group
+              outing or weekend getaway from Bangalore, enjoy a memorable combination of comfortable
+              stays, delicious food, adventure activities and relaxing nature experiences.
             </p>
 
             <div className="mt-8 flex justify-center lg:justify-start">

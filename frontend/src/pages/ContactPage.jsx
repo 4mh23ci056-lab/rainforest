@@ -85,7 +85,8 @@ export default function ContactPage() {
                 Resort Information
               </h2>
               <p className="text-xs text-[#E9D5AC]/75">
-                All contact details below are configurable via environment variables.
+                Reach out to Sakleshpur Rainforest Resort for bookings, group outings, and weekend
+                getaway enquiries.
               </p>
 
               <div className="space-y-4 text-sm text-[#F8F4EF]/85">

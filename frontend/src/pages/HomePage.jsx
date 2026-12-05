@@ -6,13 +6,14 @@ import ActivitiesSection from '../sections/ActivitiesSection';
 import NearbyDestinationsSection from '../sections/NearbyDestinationsSection';
 import GallerySection from '../sections/GallerySection';
 import TestimonialsSection from '../sections/TestimonialsSection';
+import WhyChooseSection from '../sections/WhyChooseSection';
 import BookingCTASection from '../sections/BookingCTASection';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function HomePage() {
   usePageMeta(
-    'Rainforest Resort Sakleshpur | Luxury Stay Amidst Nature',
-    'Experience a peaceful luxury getaway at Rainforest Resort, Sakleshpur. Discover beautiful surroundings, comfortable stays, nature activities and memorable experiences.'
+    'Rainforest Resort – Best Nature Stay, Adventure & Weekend Getaway in Sakleshpur',
+    'Escape into nature and experience a refreshing holiday at Sakleshpur Rainforest Resort, surrounded by the greenery, misty hills and scenic landscapes of the Western Ghats in Karnataka.'
   );
 
   return (
@@ -24,6 +25,7 @@ export default function HomePage() {
     >
       <HeroSection />
       <AboutSection />
+      <WhyChooseSection />
       <RoomsSection />
       <ActivitiesSection />
       <NearbyDestinationsSection />

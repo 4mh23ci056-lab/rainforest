@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, Calendar, Users, Phone, User, BedDouble, MessageSquare, Send, ShieldCheck } from 'lucide-react';
 import { useBooking } from '../hooks/useBooking';
 import { RESORT_CONFIG } from '../config/resortConfig';
+import { ROOMS_DATA } from '../config/resortData';
 import {
   getTodayDateString,
   formatWhatsAppBookingMessage,
@@ -10,11 +11,8 @@ import {
   validateBookingForm,
 } from '../utils/whatsapp';
 
-const ROOM_OPTIONS = [
-  'Deluxe Rooms',
-  'Premium Cottages',
-  'Family Villas',
-];
+const ROOM_OPTIONS = ROOMS_DATA.map((room) => room.name);
+const DEFAULT_ROOM_OPTION = ROOM_OPTIONS[0] || 'Executive Room';
 
 export default function BookingModal() {
   const { isOpen, preselectedRoom, preselectedNote, closeBookingModal } = useBooking();
@@ -27,7 +25,7 @@ export default function BookingModal() {
     checkOutDate: '',
     adults: 2,
     children: 0,
-    preferredRoom: 'Deluxe Rooms',
+    preferredRoom: DEFAULT_ROOM_OPTION,
     specialRequirements: '',
   });
   const [errors, setErrors] = useState({});
@@ -37,7 +35,7 @@ export default function BookingModal() {
     if (isOpen) {
       setForm((prev) => ({
         ...prev,
-        preferredRoom: preselectedRoom || prev.preferredRoom || 'Deluxe Rooms',
+        preferredRoom: preselectedRoom || prev.preferredRoom || DEFAULT_ROOM_OPTION,
         specialRequirements: preselectedNote || prev.specialRequirements || '',
       }));
       setErrors({});

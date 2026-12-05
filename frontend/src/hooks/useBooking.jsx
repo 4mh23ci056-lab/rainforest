@@ -4,11 +4,11 @@ const BookingContext = createContext(null);
 
 export function BookingProvider({ children }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [preselectedRoom, setPreselectedRoom] = useState('Deluxe Rooms');
+  const [preselectedRoom, setPreselectedRoom] = useState('Executive Room');
   const [preselectedNote, setPreselectedNote] = useState('');
 
-  const openBookingModal = useCallback((roomName = 'Deluxe Rooms', note = '') => {
-    setPreselectedRoom(roomName || 'Deluxe Rooms');
+  const openBookingModal = useCallback((roomName = 'Executive Room', note = '') => {
+    setPreselectedRoom(roomName || 'Executive Room');
     setPreselectedNote(note || '');
     setIsOpen(true);
   }, []);

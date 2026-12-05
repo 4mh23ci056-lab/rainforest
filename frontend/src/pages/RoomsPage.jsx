@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Check, Users, ArrowRight } from 'lucide-react';
+import { Check, Users, ArrowRight, Clock } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import BookingCTASection from '../sections/BookingCTASection';
 import RoomDetailModal from '../components/RoomDetailModal';
@@ -15,8 +15,8 @@ export default function RoomsPage() {
   const { openBookingModal } = useBooking();
 
   usePageMeta(
-    'Rooms & Accommodation | Rainforest Resort Sakleshpur',
-    'Explore Deluxe Rooms, Premium Cottages, and Family Villas at Rainforest Resort Sakleshpur.'
+    'Rooms & Packages | Rainforest Resort Sakleshpur',
+    'Explore Executive Room, Duplex Room, Dormitory, Nature Camping, Mini Day Out, and Max Day Out packages at Rainforest Resort Sakleshpur.'
   );
 
   return (
@@ -28,10 +28,10 @@ export default function RoomsPage() {
       className="bg-[#08080B]"
     >
       <PageHero
-        eyebrow="ROOMS & ACCOMMODATION"
-        title="Stay in Comfort, Embrace Nature"
-        subtitle="Choose from our thoughtfully crafted deluxe rooms, cottages, and family villas."
-        image={RESORT_ASSETS.rooms.deluxe}
+        eyebrow="STAY & PACKAGES"
+        title="Rooms & Day Out Packages in Sakleshpur"
+        subtitle="Six curated overnight stays and day-out packages inclusive of all taxes, freshly prepared buffet meals, and resort activities."
+        image={RESORT_ASSETS.rooms.executive}
       />
 
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-24 space-y-12">
@@ -75,9 +75,15 @@ export default function RoomsPage() {
                 <span className="text-sm font-semibold text-[#E9D5AC]">{room.priceLabel}</span>
               </div>
 
-              <div className="inline-flex items-center gap-2 text-xs text-[#F8F4EF]/75">
-                <Users className="h-4 w-4 text-[#D9B77C]" />
-                <span>{room.occupancy}</span>
+              <div className="flex flex-wrap items-center gap-4 text-xs text-[#F8F4EF]/75">
+                <span className="inline-flex items-center gap-2">
+                  <Clock className="h-4 w-4 text-[#D9B77C]" />
+                  <span>Timings: {room.timings}</span>
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <Users className="h-4 w-4 text-[#D9B77C]" />
+                  <span>{room.occupancy}</span>
+                </span>
               </div>
 
               <p className="text-sm text-[#F8F4EF]/80 leading-relaxed">{room.description}</p>

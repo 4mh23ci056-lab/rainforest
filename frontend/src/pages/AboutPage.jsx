@@ -9,26 +9,26 @@ import { usePageMeta } from '../hooks/usePageMeta';
 const PILLARS = [
   {
     icon: Mountain,
-    title: 'Resort Surroundings',
-    text: 'Surrounded by the mist-draped peaks of Sakleshpur in Karnataka’s Western Ghats, every vista opens onto untouched rainforest canopies, natural streams, and crisp mountain air.',
+    title: 'Western Ghats Surroundings',
+    text: 'Surrounded by the beautiful greenery, misty hills, coffee plantations, and scenic landscapes of Sakleshpur in Karnataka’s Western Ghats.',
   },
   {
     icon: HeartHandshake,
-    title: 'Our Hospitality',
-    text: 'Warm Malnad hospitality meets quiet luxury. Our attentive team curates unhurried stays—from personalized nature walks to evening bonfires and comforting regional cuisine.',
+    title: 'Comfortable Stays & Buffet Dining',
+    text: 'Thoughtful accommodation for couples, families, friends, and groups—complete with Welcome Drink, Buffet Lunch, Evening Hi-Tea with Snacks, Buffet Dinner, and Buffet Breakfast.',
   },
   {
     icon: Leaf,
-    title: 'Nature & Sustainability',
-    text: 'Designed in harmony with the forest floor, our timber-inspired architecture preserves native flora, minimizes light pollution, and champions mindful eco-conscious travel.',
+    title: 'Adventure & Recreation',
+    text: 'Enjoy rope adventure activities, kayaking, pedal boating, mud volleyball, swimming pool, rain dance with music, nature walks, bonfire with music, and indoor/outdoor games.',
   },
 ];
 
 export default function AboutPage() {
   const { openBookingModal } = useBooking();
   usePageMeta(
-    'About Us | Rainforest Resort Sakleshpur',
-    'Discover the story, serene Western Ghats surroundings, warm hospitality, and sustainable luxury of Rainforest Resort in Sakleshpur, Karnataka.'
+    'About Us | Sakleshpur Rainforest Resort',
+    'Escape into nature at Sakleshpur Rainforest Resort—best nature stay, adventure & weekend getaway from Bangalore in the Western Ghats of Karnataka.'
   );
 
   return (
@@ -41,8 +41,8 @@ export default function AboutPage() {
     >
       <PageHero
         eyebrow="ABOUT OUR RESORT"
-        title="A Hidden Paradise in Sakleshpur"
-        subtitle="Where misty Western Ghats rainforests meet timeless luxury and heartfelt hospitality."
+        title="Best Nature Stay & Weekend Getaway in Sakleshpur"
+        subtitle="Surrounded by the beautiful greenery, misty hills, and scenic landscapes of the Western Ghats in Karnataka."
         image={RESORT_ASSETS.about.mountains}
       />
 
@@ -51,20 +51,20 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 space-y-5">
             <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#D9B77C]">
-              OUR SANCTUARY
+              SAKESHPUR RAINFOREST RESORT
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#F8F4EF]">
-              Crafted for Quiet Luxury &amp; Deep Connection with Nature
+              Nature, Comfort, Food &amp; Adventure in One Destination
             </h2>
-            <p className="text-sm sm:text-base text-[#F8F4EF]/80 leading-relaxed">
-              Nestled in the serene hills of Sakleshpur, Rainforest Resort offers a perfect blend
-              of luxury and nature. Whether you seek relaxation, adventure, or quality time with
-              your loved ones, our resort is your ideal getaway.
+            <p className="text-sm sm:text-base text-[#F8F4EF]/85 leading-relaxed">
+              Escape into nature and experience a refreshing holiday at Sakleshpur Rainforest Resort,
+              surrounded by the beautiful greenery, misty hills and scenic landscapes of the Western
+              Ghats in Karnataka.
             </p>
             <p className="text-sm sm:text-base text-[#F8F4EF]/75 leading-relaxed">
-              Sample Story (Editable): Inspired by the rich biodiversity of Karnataka’s coffee and
-              rainforest belt, every pathway, cottage, and canopy deck is thoughtfully positioned
-              to let nature take center stage.
+              Whether you are planning a family vacation, couples getaway, friends&apos; trip, group
+              outing or weekend getaway from Bangalore, enjoy a memorable combination of comfortable
+              stays, delicious buffet meals, adventure activities and relaxing nature experiences.
             </p>
             <div className="pt-2">
               <button

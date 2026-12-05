@@ -1,39 +1,11 @@
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Sparkles } from 'lucide-react';
-import { ACTIVITIES_DATA } from '../config/resortData';
+import { ArrowRight, UtensilsCrossed, Compass } from 'lucide-react';
+import { ALL_RESORT_ACTIVITIES, DINING_INCLUSIONS } from '../config/resortData';
 import { RESORT_ASSETS } from '../config/assets';
-import ActivityDetailModal from '../components/ActivityDetailModal';
 import { GoldenFlourish } from '../components/DecorativeLeaves';
-
-const CARD_LAYOUTS = [
-  {
-    spanClass: 'col-span-2 sm:col-span-12',
-    heightClass: 'h-[250px] sm:h-[290px]',
-    variant: 'featured',
-  },
-  {
-    spanClass: 'col-span-1 sm:col-span-7',
-    heightClass: 'h-[185px] sm:h-[225px]',
-    variant: 'medium',
-  },
-  {
-    spanClass: 'col-span-1 sm:col-span-5',
-    heightClass: 'h-[185px] sm:h-[225px]',
-    variant: 'medium',
-  },
-  {
-    spanClass: 'col-span-1 sm:col-span-5',
-    heightClass: 'h-[170px] sm:h-[185px]',
-    variant: 'small',
-  },
-  {
-    spanClass: 'col-span-1 sm:col-span-7',
-    heightClass: 'h-[170px] sm:h-[185px]',
-    variant: 'small',
-  },
-];
+import ActivityCardsGrid from '../components/ActivityCardsGrid';
 
 const AMBIENT_PARTICLES = [
   { id: 'p1', left: '8%', top: '18%', size: 4, duration: 7, delay: 0 },
@@ -46,92 +18,7 @@ const AMBIENT_PARTICLES = [
   { id: 'p8', left: '92%', top: '80%', size: 3, duration: 7.8, delay: 1.5 },
 ];
 
-function ActivityCard({ activity, layout, index, onSelect }) {
-  const isFeatured = layout.variant === 'featured';
-  const isSmall = layout.variant === 'small';
-
-  return (
-    <motion.button
-      type="button"
-      onClick={() => onSelect(activity)}
-      initial={{ opacity: 0, y: 26, scale: 0.98 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      whileHover={{ y: -5 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.55, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-      className={`group relative ${layout.spanClass} ${layout.heightClass} w-full overflow-hidden rounded-xl border border-[#D9B77C]/35 bg-[#08080B] text-left shadow-[0_14px_38px_rgba(8,8,11,0.75)] transition-all duration-500 hover:border-[#E9D5AC]/85 hover:shadow-[0_18px_42px_rgba(8,8,11,0.9),0_0_28px_rgba(217,183,124,0.2)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E9D5AC]`}
-    >
-      {/* Full-bleed Photographic Background */}
-      <img
-        src={activity.image}
-        alt={activity.title}
-        loading="lazy"
-        className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110"
-      />
-
-      {/* Atmospheric Dark & Purple Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#08080B]/95 via-[#08080B]/45 to-[#25152D]/15 transition-opacity duration-500 group-hover:via-[#08080B]/55" />
-      <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-[#E9D5AC]/10 transition-all duration-500 group-hover:ring-[#E9D5AC]/40" />
-
-      {/* Featured Signature Label */}
-      {isFeatured && activity.badge && (
-        <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-[#D9B77C]/60 bg-[#08080B]/75 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E9D5AC] backdrop-blur-md">
-          <Sparkles className="h-3 w-3 text-[#D9B77C]" />
-          <span>{activity.badge}</span>
-        </div>
-      )}
-
-      {/* Card Content */}
-      <div
-        className={`absolute inset-x-0 bottom-0 z-10 ${
-          isFeatured ? 'p-4 sm:p-6' : isSmall ? 'p-3.5 sm:p-4' : 'p-3.5 sm:p-5'
-        }`}
-      >
-        <div className="flex items-end justify-between gap-3">
-          <div className="min-w-0 flex-1">
-            <h3
-              className={`font-serif font-semibold text-[#F8F4EF] tracking-wide transition-colors duration-300 group-hover:text-[#E9D5AC] ${
-                isFeatured
-                  ? 'text-xl sm:text-2xl lg:text-3xl'
-                  : isSmall
-                    ? 'text-base sm:text-lg lg:text-xl'
-                    : 'text-base sm:text-xl'
-              }`}
-            >
-              {activity.title}
-            </h3>
-
-            <p
-              className={`mt-1 text-[#F8F4EF]/80 leading-snug transition-all duration-300 ${
-                isFeatured
-                  ? 'text-xs sm:text-sm max-w-lg line-clamp-2 sm:opacity-90 sm:group-hover:opacity-100'
-                  : 'text-[11px] sm:text-xs line-clamp-2 sm:max-h-0 sm:overflow-hidden sm:opacity-0 sm:translate-y-2 sm:group-hover:max-h-14 sm:group-hover:opacity-100 sm:group-hover:translate-y-0'
-              }`}
-            >
-              {activity.shortDescription}
-            </p>
-
-            {isFeatured && (
-              <span className="mt-3 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E9D5AC]">
-                <span>Explore Experience</span>
-                <ArrowRight className="h-3.5 w-3.5 text-[#D9B77C] transition-transform duration-300 group-hover:translate-x-1.5" />
-              </span>
-            )}
-          </div>
-
-          {!isFeatured && (
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D9B77C]/40 bg-[#08080B]/65 text-[#D9B77C] backdrop-blur-sm transition-all duration-300 group-hover:border-[#E9D5AC] group-hover:bg-[#D9B77C]/15 group-hover:text-[#E9D5AC]">
-              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-            </span>
-          )}
-        </div>
-      </div>
-    </motion.button>
-  );
-}
-
 export default function ActivitiesSection() {
-  const [selectedActivity, setSelectedActivity] = useState(null);
   const navigate = useNavigate();
   const sectionRef = useRef(null);
 
@@ -203,75 +90,115 @@ export default function ActivitiesSection() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* LEFT COLUMN: Editorial Hero Copy & CTAs */}
+        {/* Centered Editorial Header & CTAs */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="text-center max-w-3xl mx-auto"
+        >
+          <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.28em] text-[#D9B77C]">
+            <span>THINGS TO DO</span>
+          </span>
+
+          <h2 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#F8F4EF] leading-[1.12]">
+            Experience Adventure &amp;{' '}
+            <span className="italic text-gold-gradient">Outdoor Activities</span>
+          </h2>
+
+          <GoldenFlourish className="my-5 mx-auto h-5 w-44" />
+
+          <p className="text-sm sm:text-base text-[#F8F4EF]/80 leading-relaxed font-light">
+            Make your Sakleshpur holiday more exciting with a variety of adventure and recreational
+            activities. Enjoy thrilling rope adventure activities, kayaking, pedal boating and mud
+            volleyball while exploring the resort&apos;s recreational facilities.
+          </p>
+
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
+            <motion.button
+              type="button"
+              whileHover={{ y: -2, scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={() => navigateAndScrollTop('/activities')}
+              className="btn-luxury-gold w-full sm:w-auto rounded-md px-7 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Explore Experiences</span>
+              <ArrowRight className="h-4 w-4" />
+            </motion.button>
+
+            <motion.button
+              type="button"
+              whileHover={{ y: -2, scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={() => navigateAndScrollTop('/about')}
+              className="btn-outline-gold w-full sm:w-auto rounded-md px-7 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Discover Our Resort</span>
+            </motion.button>
+          </div>
+        </motion.div>
+
+        {/* Full Activities & Dining Experience Panels */}
+        <div className="mt-12 space-y-7">
+          {/* 15 Resort Activities & Games as Simple Photo Cards */}
           <motion.div
-            initial={{ opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 text-center lg:text-left"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.55 }}
+            className="rounded-2xl glass-plum gold-border-glow p-6 sm:p-8"
           >
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.28em] text-[#D9B77C]">
-              <span className="hidden lg:inline-block h-px w-7 bg-gradient-to-r from-transparent to-[#D9B77C]" />
-              <span>THINGS TO DO</span>
-            </span>
-
-            <h2 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#F8F4EF] leading-[1.12]">
-              Explore Beyond the{' '}
-              <span className="italic text-gold-gradient">Ordinary</span>
-            </h2>
-
-            <GoldenFlourish className="my-5 mx-auto lg:mx-0 h-5 w-44" />
-
-            <p className="text-sm sm:text-base text-[#F8F4EF]/80 leading-relaxed max-w-lg mx-auto lg:mx-0 font-light">
-              Discover the wild beauty of Sakleshpur. From mist-covered mountain trails to magical
-              evenings beneath the stars, every moment becomes an unforgettable experience.
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#D9B77C]">
+                <Compass className="h-4 w-4" />
+                <span>Activities and Experiences Include</span>
+              </div>
+              <span className="text-[11px] uppercase tracking-[0.18em] text-[#E9D5AC]/75">
+                {ALL_RESORT_ACTIVITIES.length} Resort Experiences
+              </span>
+            </div>
+            <p className="mt-2 text-xs sm:text-sm text-[#F8F4EF]/75 max-w-3xl">
+              From adventure enthusiasts to families looking for a relaxing holiday, enjoy a variety
+              of indoor, outdoor, and water experiences throughout your stay.
             </p>
-
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 sm:gap-4">
-              <motion.button
-                type="button"
-                whileHover={{ y: -2, scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => navigateAndScrollTop('/activities')}
-                className="btn-luxury-gold w-full sm:w-auto rounded-md px-7 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>Explore Experiences</span>
-                <ArrowRight className="h-4 w-4" />
-              </motion.button>
-
-              <motion.button
-                type="button"
-                whileHover={{ y: -2, scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => navigateAndScrollTop('/about')}
-                className="btn-outline-gold w-full sm:w-auto rounded-md px-7 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>Discover Our Resort</span>
-              </motion.button>
+            <div className="mt-6">
+              <ActivityCardsGrid />
             </div>
           </motion.div>
 
-          {/* RIGHT COLUMN: Asymmetrical Photographic Activity Cards */}
-          <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-12 gap-3.5 sm:gap-4">
-            {ACTIVITIES_DATA.map((activity, idx) => (
-              <ActivityCard
-                key={activity.id}
-                activity={activity}
-                layout={CARD_LAYOUTS[idx] || CARD_LAYOUTS[CARD_LAYOUTS.length - 1]}
-                index={idx}
-                onSelect={setSelectedActivity}
-              />
-            ))}
-          </div>
+          {/* Delicious Food & Dining Experience */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.55, delay: 0.08 }}
+            className="rounded-2xl glass-dark gold-border-glow p-6 sm:p-8 space-y-5"
+          >
+            <div className="max-w-3xl">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#D9B77C]">
+                <UtensilsCrossed className="h-4 w-4" />
+                <span>Delicious Food &amp; Dining Experience</span>
+              </div>
+              <p className="mt-2 text-xs sm:text-sm text-[#F8F4EF]/80 leading-relaxed">
+                Enjoy a delightful dining experience with freshly prepared buffet meals during your
+                stay—complete with refreshing surroundings and memorable dining moments.
+              </p>
+            </div>
+            <ul className="flex items-center gap-2.5 sm:gap-3 overflow-x-auto no-scrollbar lg:justify-between">
+              {DINING_INCLUSIONS.map((meal) => (
+                <li
+                  key={meal}
+                  className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-[#D9B77C]/35 bg-[#08080B]/60 px-4 py-2 text-xs sm:text-sm text-[#F8F4EF]/90"
+                >
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#D9B77C]" />
+                  <span>{meal}</span>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
         </div>
       </div>
-
-      <ActivityDetailModal
-        activity={selectedActivity}
-        onClose={() => setSelectedActivity(null)}
-      />
     </section>
   );
 }

@@ -49,8 +49,9 @@ export default function Footer() {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
             />
-            <p className="text-xs text-[#E9D5AC]/70 max-w-xs leading-relaxed">
-              {RESORT_CONFIG.locationFull} — Luxury nature sanctuary amidst misty hills and lush rainforests.
+            <p className="text-xs text-[#E9D5AC]/75 max-w-xs leading-relaxed">
+              {RESORT_CONFIG.locationFull} — Comfortable nature stays, buffet meals, adventure
+              activities, and memorable Western Ghats weekend getaways.
             </p>
           </div>
 

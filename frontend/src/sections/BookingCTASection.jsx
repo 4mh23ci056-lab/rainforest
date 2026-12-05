@@ -33,18 +33,30 @@ export default function BookingCTASection() {
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-10 rounded-2xl glass-dark gold-border-glow px-6 sm:px-12 py-12 lg:py-14">
           {/* Left/Center Content */}
-          <div className="text-center lg:text-left">
+          <div className="text-center lg:text-left max-w-2xl">
             <h2 className="font-script text-4xl sm:text-5xl lg:text-6xl text-[#E9D5AC] drop-shadow">
-              Plan Your Getaway Today!
+              Book Your Nature Stay in Sakleshpur
             </h2>
-            <p className="mt-2 font-serif text-lg sm:text-xl text-[#F8F4EF]/90 tracking-wide">
-              Experience the magic of Rainforest Resort
+            <p className="mt-2 font-serif text-lg sm:text-xl text-[#F8F4EF]/95 tracking-wide">
+              Plan your Sakleshpur holiday today and create unforgettable memories!
+            </p>
+            <p className="mt-2 text-xs sm:text-sm text-[#F8F4EF]/80 leading-relaxed">
+              Experience the perfect blend of nature, comfort, food, adventure and relaxation—whether
+              you are searching for a family resort in Sakleshpur, a couples resort, an adventure
+              resort, a resort with a swimming pool, or a peaceful weekend getaway near Bangalore.
             </p>
           </div>
 
           {/* Right Side CTA & Phone */}
           <div className="flex flex-col items-center lg:items-end gap-4 shrink-0">
-
+            <button
+              type="button"
+              onClick={() => openBookingModal()}
+              className="btn-luxury-gold rounded-md px-7 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer"
+            >
+              <span>Book Your Stay</span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
 
             <a
               href={`tel:${RESORT_CONFIG.whatsappNumber}`}

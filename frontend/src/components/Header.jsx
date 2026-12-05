@@ -1,12 +1,11 @@
 import { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Menu, X } from 'lucide-react';
+import { ArrowRight, Menu, X, Phone } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import { useBooking } from '../hooks/useBooking';
 import { RESORT_CONFIG } from '../config/resortConfig';
-import { buildWhatsAppUrl } from '../utils/whatsapp';
-import { InstagramIcon, WhatsAppIcon } from './SocialIcons';
+import { InstagramIcon } from './SocialIcons';
 
 const NAV_ITEMS = [
   { label: 'Home', sectionId: 'home', path: '/' },
@@ -89,9 +88,7 @@ export default function Header() {
     }, 120);
   };
 
-  const whatsappUrl = buildWhatsAppUrl(
-    'Hello Rainforest Resort, I would like to enquire about booking a stay at Sakleshpur.'
-  );
+  const callHref = `tel:${RESORT_CONFIG.contactPhoneDisplay.replace(/[^+\d]/g, '')}`;
 
   return (
     <header
@@ -143,7 +140,7 @@ export default function Header() {
           })}
         </nav>
 
-        {/* Right: Instagram + WhatsApp + Book Now CTA + Mobile Hamburger */}
+        {/* Right: Instagram + Call + Book Now CTA + Mobile Hamburger */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           <a
             href={RESORT_CONFIG.socials.instagram}
@@ -157,14 +154,12 @@ export default function Header() {
           </a>
 
           <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Chat on WhatsApp"
-            title="WhatsApp"
+            href={callHref}
+            aria-label={`Call Rainforest Resort at ${RESORT_CONFIG.contactPhoneDisplay}`}
+            title={`Call ${RESORT_CONFIG.contactPhoneDisplay}`}
             className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-[#D9B77C]/45 bg-[#10190F]/80 text-[#E9D5AC] hover:border-[#E9D5AC] hover:bg-[#25152D] transition-all"
           >
-            <WhatsAppIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+            <Phone className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </a>
 
           <button

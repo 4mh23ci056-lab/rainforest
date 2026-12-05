@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Users, Check, ArrowRight, Sparkles } from 'lucide-react';
+import { X, Users, Check, ArrowRight, Sparkles, Clock } from 'lucide-react';
 import { useBooking } from '../hooks/useBooking';
 import FittedRoomImage from './FittedRoomImage';
 
@@ -79,10 +79,16 @@ export default function RoomDetailModal({ room, onClose }) {
                 </div>
                 <div className="text-left sm:text-right">
                   <p className="text-sm font-semibold text-[#E9D5AC]">{room.priceLabel}</p>
-                  <p className="mt-0.5 inline-flex items-center gap-1.5 text-xs text-[#F8F4EF]/75">
-                    <Users className="h-3.5 w-3.5 text-[#D9B77C]" />
-                    {room.occupancy}
-                  </p>
+                  <div className="mt-1 flex flex-wrap sm:justify-end items-center gap-3 text-xs text-[#F8F4EF]/75">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Clock className="h-3.5 w-3.5 text-[#D9B77C]" />
+                      {room.timings}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Users className="h-3.5 w-3.5 text-[#D9B77C]" />
+                      {room.occupancy}
+                    </span>
+                  </div>
                 </div>
               </div>
 
@@ -92,7 +98,7 @@ export default function RoomDetailModal({ room, onClose }) {
               <div>
                 <h4 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#D9B77C]">
                   <Sparkles className="h-3.5 w-3.5" />
-                  Amenities &amp; Features (Editable)
+                  Package Inclusions
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {room.amenities.map((amenity) => (
@@ -108,8 +114,8 @@ export default function RoomDetailModal({ room, onClose }) {
               </div>
 
               <div className="pt-4 border-t border-[#D9B77C]/20 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <span className="text-[11px] text-[#E9D5AC]/70">
-                  Note: Displayed tariffs &amp; amenities are editable sample placeholders.
+                <span className="text-[11px] text-[#E9D5AC]/75">
+                  {room.priceLabel} &bull; Timings: {room.timings}
                 </span>
                 <button
                   type="button"

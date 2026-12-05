@@ -4,7 +4,11 @@ import { Clock, Compass, ArrowRight } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import BookingCTASection from '../sections/BookingCTASection';
 import ActivityDetailModal from '../components/ActivityDetailModal';
-import { ACTIVITIES_DATA } from '../config/resortData';
+import ActivityCardsGrid from '../components/ActivityCardsGrid';
+import {
+  ACTIVITIES_DATA,
+  DINING_INCLUSIONS,
+} from '../config/resortData';
 import { RESORT_ASSETS } from '../config/assets';
 import { useBooking } from '../hooks/useBooking';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -28,8 +32,8 @@ export default function ActivitiesPage() {
     >
       <PageHero
         eyebrow="THINGS TO DO"
-        title="Explore, Experience, Enjoy"
-        subtitle="Curated rainforest adventures and restorative wellness rituals in Sakleshpur."
+        title="Experience Adventure & Outdoor Activities"
+        subtitle="Enjoy rope adventure activities, kayaking, pedal boating, mud volleyball, swimming pool, rain dance with music, indoor games, and buffet dining."
         image={RESORT_ASSETS.activities.trekking}
       />
 
@@ -87,7 +91,7 @@ export default function ActivitiesPage() {
                   <button
                     type="button"
                     onClick={() =>
-                      openBookingModal('Deluxe Rooms', `Enquiry for ${activity.title} activity`)
+                      openBookingModal('Executive Room', `Enquiry for ${activity.title} activity`)
                     }
                     className="btn-luxury-gold rounded-md px-4 py-2 text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 cursor-pointer"
                   >
@@ -98,6 +102,40 @@ export default function ActivitiesPage() {
               </div>
             </motion.article>
           ))}
+        </div>
+
+        {/* Full List of Activities & Buffet Dining */}
+        <div className="mt-14 space-y-7">
+          <div className="rounded-2xl glass-plum gold-border-glow p-7">
+            <h2 className="font-serif text-2xl font-semibold text-[#F8F4EF]">
+              Activities and Experiences Include
+            </h2>
+            <div className="mt-5">
+              <ActivityCardsGrid />
+            </div>
+          </div>
+
+          <div className="rounded-2xl glass-dark gold-border-glow p-7 space-y-5">
+            <div>
+              <h2 className="font-serif text-2xl font-semibold text-[#F8F4EF]">
+                Delicious Food &amp; Dining Experience
+              </h2>
+              <p className="mt-2 text-xs sm:text-sm text-[#F8F4EF]/75">
+                Freshly prepared buffet meals included during your stay:
+              </p>
+            </div>
+            <ul className="flex items-center gap-2.5 sm:gap-3 overflow-x-auto no-scrollbar lg:justify-between">
+              {DINING_INCLUSIONS.map((meal) => (
+                <li
+                  key={meal}
+                  className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-[#D9B77C]/35 bg-[#08080B]/60 px-4 py-2 text-xs sm:text-sm text-[#F8F4EF]/90"
+                >
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#D9B77C]" />
+                  <span>{meal}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 

@@ -9,9 +9,9 @@ export const RESORT_CONFIG = {
   whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER || '919901456666',
   contactPhoneDisplay: import.meta.env.VITE_CONTACT_PHONE || '+91 99014 56666',
   contactEmail: import.meta.env.VITE_CONTACT_EMAIL || 'reservations@rainforestresortsakleshpur.example',
-  addressPlaceholder: 'Rainforest Estate Road, Sakleshpur, Hassan District, Karnataka (Editable Address)',
-  checkInTime: '1:00 PM (Editable)',
-  checkOutTime: '11:00 AM (Editable)',
+  addressPlaceholder: 'Sakleshpur, Hassan District, Western Ghats, Karnataka, India',
+  checkInTime: '1:00 PM',
+  checkOutTime: '11:00 AM',
   apiBaseUrl: import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api',
   socials: {
     instagram:
